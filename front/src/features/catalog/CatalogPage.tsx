@@ -5,7 +5,7 @@ import { PageHero } from "@/shared/ui/PageHero";
 import { Section } from "@/shared/ui/Section";
 import { CatalogEmpty } from "./components/CatalogEmpty";
 import { CatalogTabs, type CatalogView } from "./components/CatalogTabs";
-import { firstImage, Tile, TileGrid } from "./components/Tile";
+import { Tile, TileGrid } from "./components/Tile";
 import { catalogApi } from "./data/source";
 import { catalogPaths } from "./paths";
 
@@ -22,7 +22,6 @@ export async function CatalogPage({ view }: { view: CatalogView }) {
     view === "business"
       ? await businessView(
           locale,
-          placeholder,
           (name) => t("business.cardTitle", { name }),
           (count) => t("business.more", { count }),
         )
@@ -47,7 +46,6 @@ export async function CatalogPage({ view }: { view: CatalogView }) {
 
 async function businessView(
   locale: string,
-  placeholder: string,
   cardTitle: (name: string) => string,
   moreLabel: (count: number) => string,
 ) {
@@ -61,9 +59,7 @@ async function businessView(
           key={b.slug}
           href={catalogPaths.businessType(b.slug)}
           title={cardTitle(b.name)}
-          imageUrl={b.imageUrl ?? firstImage(b.categories)}
-          placeholder={placeholder}
-          chips={b.categories.map((c) => c.name)}
+          items={b.categories.map((c) => c.name)}
           moreLabel={moreLabel}
         />
       ))}

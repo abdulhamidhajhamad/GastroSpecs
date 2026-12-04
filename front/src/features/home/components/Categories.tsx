@@ -36,7 +36,7 @@ export async function Categories() {
               title={c.name}
               imageUrl={c.imageUrl ?? firstImage(c.children)}
               placeholder={tc("grid.noImage")}
-              chips={c.children.map((child) => child.name)}
+              items={c.children.map((child) => child.name)}
               moreLabel={(count) => tc("business.more", { count })}
               size="small"
             />
