@@ -28,7 +28,7 @@ export async function Header() {
               <li key={link.href}>
                 <NextLink
                   href={link.href}
-                  className="mono-label inline-flex items-center gap-2 text-xs text-steel transition-colors hover:text-paper"
+                  className="inline-flex items-center gap-2 text-sm whitespace-nowrap text-steel transition-colors hover:text-paper"
                 >
                   {link.label}
                   {link.soon && <SoonTag label={t("soon")} />}

@@ -15,8 +15,8 @@ export function SectionHeader({ eyebrow, title, lead, aside, className }: Sectio
     <header className={cn("flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between", className)}>
       <div className="max-w-3xl">
         <p className="eyebrow text-muted">{eyebrow}</p>
-        <h2 className="mt-5 text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">{title}</h2>
-        {lead && <p className="text-muted mt-5 max-w-2xl text-base sm:text-lg">{lead}</p>}
+        <h2 className="mt-5">{title}</h2>
+        {lead && <p className="text-muted mt-5 max-w-2xl">{lead}</p>}
       </div>
       {aside}
     </header>

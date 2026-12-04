@@ -41,23 +41,23 @@ export async function ProductGrid({ products, locale }: { products: Product[]; l
                     className="object-contain p-6 transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <span className="mono-label absolute inset-0 grid place-items-center bg-mist text-xs text-steel">{t("noImage")}</span>
+                  <span className="absolute inset-0 grid place-items-center bg-mist text-sm text-smoke">{t("noImage")}</span>
                 )}
               </div>
 
               <div className="flex flex-1 flex-col gap-3 p-5">
-                <p className="mono-label text-[0.6875rem] text-steel" dir="ltr">
+                <p className="font-mono text-xs text-smoke" dir="ltr">
                   {product.code}
                 </p>
-                <h3 className="text-lg leading-snug">{product.name}</h3>
-                {product.summary && <p className="text-sm text-muted">{product.summary}</p>}
+                <h3 className="text-base font-semibold [font-stretch:100%]">{product.name}</h3>
+                {product.summary && <p className="text-small text-muted">{product.summary}</p>}
 
                 {specs.length > 0 && (
-                  <dl className="mono-label mt-auto grid gap-1 pt-2 text-xs text-steel">
+                  <dl className="mt-auto grid gap-1 pt-2 text-sm text-smoke">
                     {specs.map((spec) => (
                       <div key={spec.label} className="flex justify-between gap-4">
                         <dt>{spec.label}</dt>
-                        <dd className="text-end normal-case text-ink" dir="ltr">
+                        <dd className="text-end text-ink" dir="ltr">
                           {spec.value}
                         </dd>
                       </div>

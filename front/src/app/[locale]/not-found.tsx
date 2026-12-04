@@ -8,9 +8,9 @@ export default async function NotFound() {
   return (
     <Section className="min-h-[60svh]">
       <p className="eyebrow text-muted">404</p>
-      <h1 className="mt-5 text-4xl sm:text-5xl">{t("title")}</h1>
+      <h1 className="mt-5">{t("title")}</h1>
       <p className="text-muted mt-5 max-w-lg">{t("text")}</p>
-      <Link href="/" className="mono-label mt-10 inline-block border-b border-signal pb-1 text-sm">
+      <Link href="/" className="mt-10 inline-block border-b border-ink pb-1 text-sm font-medium">
         {t("back")}
       </Link>
     </Section>

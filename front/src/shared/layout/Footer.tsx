@@ -23,7 +23,7 @@ export async function Footer() {
       <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Wordmark className="h-6 w-auto" />
-          <p className="mono-label mt-6 text-xs text-steel">{t("tagline")}</p>
+          <p className="mt-6 text-sm text-steel">{t("tagline")}</p>
           <p className="text-muted mt-6 max-w-sm text-sm">{t("summary")}</p>
         </div>
 
@@ -70,7 +70,7 @@ export async function Footer() {
         <p>
           © {new Date().getFullYear()} {siteConfig.name}. {t("rights")}
         </p>
-        <p className="mono-label">{t("signature")}</p>
+        <p>{t("signature")}</p>
       </Container>
     </footer>
   );

@@ -69,8 +69,8 @@ async function equipmentView(locale: string, placeholder: string, viewAll: strin
       {categories.map((main) => (
         <section key={main.slug} className="grid gap-5">
           <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-3">
-            <h2 className="text-2xl leading-tight">{main.name}</h2>
-            <Link href={catalogPaths.category(main.slug)} className="mono-label shrink-0 text-xs text-muted hover:text-ink">
+            <h2 className="text-h3">{main.name}</h2>
+            <Link href={catalogPaths.category(main.slug)} className="shrink-0 text-sm text-muted hover:text-ink">
               {viewAll}
             </Link>
           </div>

@@ -18,7 +18,7 @@ export function useLeadDialog(kind: LeadKind): () => void {
   return () => open(kind);
 }
 
-const fieldLabel = "mono-label text-xs text-smoke";
+const fieldLabel = "text-sm font-medium text-smoke";
 const control = "w-full border border-hairline bg-paper px-4 text-base text-ink transition-colors focus:border-ink";
 const input = cn(control, "mt-2 h-12");
 
@@ -150,7 +150,7 @@ function LeadDialog({ dialogRef, source, title, intro, submit, config, children 
     >
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-6">
-          <h2 className="text-2xl sm:text-3xl">{status === "sent" ? text.sentTitle : title}</h2>
+          <h2 className="text-h3">{status === "sent" ? text.sentTitle : title}</h2>
           <button
             type="button"
             onClick={close}

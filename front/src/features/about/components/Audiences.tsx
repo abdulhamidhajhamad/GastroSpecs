@@ -29,11 +29,11 @@ export async function Audiences() {
 
           <div>
             <p className="eyebrow text-muted">{t(`${key}.label`)}</p>
-            <h2 className="mt-5 text-3xl leading-[1.1] sm:text-4xl">{t(`${key}.title`)}</h2>
-            <p className="text-muted mt-5 text-base sm:text-lg">{t(`${key}.text`)}</p>
+            <h2 className="mt-5">{t(`${key}.title`)}</h2>
+            <p className="text-muted mt-5">{t(`${key}.text`)}</p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {audiencePoints.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm font-medium sm:text-base">
+                <li key={point} className="flex items-start gap-3 font-medium">
                   <span className="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true" />
                   {t(`${key}.points.${point}`)}
                 </li>

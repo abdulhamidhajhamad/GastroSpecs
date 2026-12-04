@@ -17,7 +17,7 @@ export function LocaleSwitcher({ label, className }: { label: string; className?
       lang={target}
       hrefLang={target}
       className={cn(
-        "mono-label inline-flex h-10 items-center px-2 text-xs text-steel transition-colors hover:text-paper",
+        "inline-flex h-10 items-center px-2 text-sm text-steel transition-colors hover:text-paper",
         className,
       )}
     >

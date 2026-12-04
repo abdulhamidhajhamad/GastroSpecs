@@ -27,7 +27,7 @@ export function CatalogTabs({ active, labels }: CatalogTabsProps) {
           scroll={false}
           aria-current={view === active ? "page" : undefined}
           className={cn(
-            "mono-label px-5 py-3 text-xs transition-colors sm:px-7",
+            "px-5 py-3 text-sm font-medium transition-colors sm:px-7",
             view === active ? "bg-ink text-paper" : "text-ink hover:bg-mist",
           )}
         >

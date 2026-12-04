@@ -49,7 +49,7 @@ export async function ProductPage({ slug }: { slug: string }) {
               <ProductGallery images={product.images} labels={{ previous: t("gallery.previous"), next: t("gallery.next"), show: t("gallery.show") }} />
             ) : (
               <div className="relative aspect-square border border-ink/10 bg-mist">
-                <span className="mono-label absolute inset-0 grid place-items-center text-xs text-steel">{tg("noImage")}</span>
+                <span className="absolute inset-0 grid place-items-center text-sm text-smoke">{tg("noImage")}</span>
               </div>
             )}
           </div>
@@ -58,12 +58,12 @@ export async function ProductPage({ slug }: { slug: string }) {
             <p className="mono-label text-xs text-steel">
               {t("code")} <span dir="ltr">{product.code}</span>
             </p>
-            <h1 className="mt-3 text-3xl leading-[1.15] sm:text-4xl">{product.name}</h1>
-            {product.summary && <p className="mt-5 text-base text-muted sm:text-lg">{product.summary}</p>}
+            <h1 className="mt-3 text-h2">{product.name}</h1>
+            {product.summary && <p className="mt-5 text-muted">{product.summary}</p>}
 
             <ul className="mt-6 flex flex-wrap gap-2">
               {badges.map((badge) => (
-                <li key={badge} className="mono-label border border-ink/20 px-3 py-1 text-xs">
+                <li key={badge} className="border border-ink/20 px-3 py-1 text-sm">
                   {badge}
                 </li>
               ))}
@@ -78,7 +78,7 @@ export async function ProductPage({ slug }: { slug: string }) {
 
         {specs.length > 0 && (
           <section className="mt-16 lg:mt-24">
-            <h2 className="border-b border-ink pb-3 text-2xl">{t("specsTitle")}</h2>
+            <h2 className="text-h3 border-b border-ink pb-3">{t("specsTitle")}</h2>
             <dl className="grid sm:grid-cols-2 sm:gap-x-12">
               {specs.map((spec) => (
                 <div key={spec.label} className="border-line flex items-baseline justify-between gap-6 border-b py-4">
@@ -102,14 +102,14 @@ function SizesTable({ variants, title, model }: { variants: Product["variants"];
   const columns = [...new Set(variants.flatMap((v) => v.specs.map((s) => s.label)))];
   return (
     <section className="mt-16 lg:mt-24">
-      <h2 className="border-b border-ink pb-3 text-2xl">{title}</h2>
+      <h2 className="text-h3 border-b border-ink pb-3">{title}</h2>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[36rem] text-sm">
           <thead>
             <tr className="border-line border-b text-start">
-              <th className="mono-label py-3 pe-6 text-start text-xs font-normal text-muted">{model}</th>
+              <th className="py-3 pe-6 text-start text-sm font-normal text-muted">{model}</th>
               {columns.map((c) => (
-                <th key={c} className="mono-label py-3 pe-6 text-start text-xs font-normal text-muted">
+                <th key={c} className="py-3 pe-6 text-start text-sm font-normal text-muted">
                   {c}
                 </th>
               ))}

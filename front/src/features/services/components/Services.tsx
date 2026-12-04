@@ -15,13 +15,13 @@ export async function Services() {
             <div className="lg:col-span-5">
               <span className="mono-label text-xs text-signal">{pad(i + 1)}</span>
               <p className="eyebrow text-muted mt-6">{t(`${key}.label`)}</p>
-              <h2 className="mt-4 text-3xl leading-[1.1] sm:text-4xl">{t(`${key}.title`)}</h2>
+              <h2 className="mt-4">{t(`${key}.title`)}</h2>
             </div>
             <div className="lg:col-span-7">
-              <p className="text-muted text-base sm:text-lg">{t(`${key}.text`)}</p>
+              <p className="text-muted">{t(`${key}.text`)}</p>
               <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                 {points.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm font-medium sm:text-base">
+                  <li key={point} className="flex items-start gap-3 font-medium">
                     <span className="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true" />
                     {t(`${key}.points.${point}` as Parameters<typeof t>[0])}
                   </li>

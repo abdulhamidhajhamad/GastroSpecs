@@ -20,8 +20,8 @@ export async function ContactCta() {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <p className="eyebrow text-muted">{t("eyebrow")}</p>
-          <h2 className="mt-5 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{t("title")}</h2>
-          <p className="text-muted mt-6 max-w-xl text-base sm:text-lg">{t("text")}</p>
+          <h2 className="mt-5">{t("title")}</h2>
+          <p className="text-muted mt-6 max-w-xl">{t("text")}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <QuoteButton className="w-full sm:w-auto">{tf("open")}</QuoteButton>
             <ContactButton variant="outlineDark" className="w-full sm:w-auto">
@@ -33,7 +33,7 @@ export async function ContactCta() {
         <dl className="border-t border-ink lg:col-span-5 lg:self-end">
           {channels.map((c) => (
             <div key={c.key} className="border-line flex items-baseline justify-between gap-6 border-b py-5">
-              <dt className="mono-label text-muted text-xs">{t(`channels.${c.key}`)}</dt>
+              <dt className="text-muted text-small">{t(`channels.${c.key}`)}</dt>
               <dd className="text-end">
                 {c.href ? (
                   <a href={c.href} dir="ltr" className="font-medium transition-colors hover:text-signal">
@@ -46,7 +46,7 @@ export async function ContactCta() {
             </div>
           ))}
           <div className="border-line flex items-baseline justify-between gap-6 border-b py-5">
-            <dt className="mono-label text-muted text-xs">{t("channels.markets")}</dt>
+            <dt className="text-muted text-small">{t("channels.markets")}</dt>
             <dd className="text-end font-medium">{t("marketsValue")}</dd>
           </div>
         </dl>

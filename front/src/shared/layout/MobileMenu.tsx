@@ -69,7 +69,7 @@ export function MobileMenu({ links, quoteLabel, contactLabel, labels }: MobileMe
                 <NextLink
                   href={link.href}
                   onClick={close}
-                  className="flex items-center gap-4 py-5 font-display text-2xl font-extrabold [font-stretch:125%]"
+                  className="flex items-center gap-4 py-5 text-xl font-semibold"
                 >
                   <span className="font-mono text-xs font-normal text-steel">{pad(i + 1)}</span>
                   {link.label}

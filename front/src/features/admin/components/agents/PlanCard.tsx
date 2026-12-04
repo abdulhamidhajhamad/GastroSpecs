@@ -62,7 +62,7 @@ export function PlanCard({ plan, onChange, busy }: { plan: AgentPlan; onChange: 
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-5 py-3">
         <div>
           <p className="mono-label text-[0.6875rem] text-steel">Import plan</p>
-          <h3 className="font-semibold">
+          <h3 className="text-base font-semibold">
             {supplier.name} · {products.length} products ({created} new, {products.length - created} linked)
           </h3>
         </div>

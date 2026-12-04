@@ -7,8 +7,8 @@ type CatalogEmptyProps = {
 export function CatalogEmpty({ title, text }: CatalogEmptyProps) {
   return (
     <div className="border border-dashed border-ink/20 px-6 py-16 text-center sm:py-20">
-      <h2 className="text-2xl leading-snug sm:text-3xl">{title}</h2>
-      <p className="mt-4 text-base text-muted sm:text-lg">{text}</p>
+      <h2 className="text-h3">{title}</h2>
+      <p className="mt-4 text-muted">{text}</p>
     </div>
   );
 }

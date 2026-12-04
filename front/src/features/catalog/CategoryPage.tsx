@@ -41,7 +41,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
           {groups.length > 0 ? (
             groups.map((group) => (
               <section key={group.category.slug} className="grid gap-6">
-                {isMain && <h2 className="border-b border-ink pb-3 text-2xl leading-tight">{group.category.name}</h2>}
+                {isMain && <h2 className="text-h3 border-b border-ink pb-3">{group.category.name}</h2>}
                 <ProductGrid products={group.products} locale={locale} />
               </section>
             ))
