@@ -26,8 +26,9 @@ const categories: Array<Name & { code: string; children: Name[] }> = [
     children: [
       { slug: "bone-saws", en: "Bone saws", ar: "مناشير عظم" },
       { slug: "mincers", en: "Mincers", ar: "فرّامات" },
-      { slug: "bowl-cutters", en: "Bowl cutters", ar: "كترات" },
       { slug: "sausage-machines", en: "Sausage machines", ar: "ماكينات نقانق" },
+      { slug: "butchery-displays", en: "Refrigerated displays", ar: "واجهات عرض مبردة" },
+      { slug: "bowl-cutters", en: "Bowl cutters", ar: "كترات" },
       { slug: "kebab-knives", en: "Kebab knives", ar: "سكاكين شاورما كهربائية" },
     ],
   },
@@ -37,10 +38,10 @@ const categories: Array<Name & { code: string; children: Name[] }> = [
       { slug: "cooking-lines", en: "Cooking lines", ar: "خطوط طبخ" },
       { slug: "grills", en: "Grills", ar: "شوايات" },
       { slug: "griddles", en: "Griddles", ar: "صاجات" },
-      { slug: "hotplates", en: "Hotplates & stock pot stoves", ar: "مواقد وقدور" },
+      { slug: "hotplates", en: "Hotplates and stock pot stoves", ar: "مواقد وقدور" },
       { slug: "wok-ranges", en: "Wok ranges", ar: "طباخات ووك" },
       { slug: "pasta-cookers", en: "Pasta cookers", ar: "سلاقات باستا" },
-      { slug: "salamanders", en: "Salamanders & cheesemelters", ar: "سلمندر وذوّابات جبنة" },
+      { slug: "salamanders", en: "Salamanders and cheesemelters", ar: "سلمندر وذوّابات جبنة" },
       { slug: "countertop-appliances", en: "Toasters", ar: "محامص خبز" },
     ],
   },
@@ -64,12 +65,11 @@ const categories: Array<Name & { code: string; children: Name[] }> = [
       { slug: "refrigerators", en: "Upright refrigerators", ar: "ثلاجات عمودية" },
       { slug: "freezers", en: "Upright freezers", ar: "فريزرات عمودية" },
       { slug: "refrigerated-counters", en: "Refrigerated counters", ar: "ثلاجات طاولة" },
-      { slug: "prep-tables", en: "Saladettes & prep tables", ar: "ثلاجات تحضير وسلطات" },
+      { slug: "prep-tables", en: "Saladettes and prep tables", ar: "ثلاجات تحضير وسلطات" },
       { slug: "pizza-counters", en: "Pizza prep counters", ar: "ثلاجات تحضير بيتزا" },
-      { slug: "chest-freezers", en: "Chest & island freezers", ar: "فريزرات أفقية وجزر تجميد" },
-      { slug: "bar-refrigeration", en: "Bar & beverage coolers", ar: "ثلاجات بار ومشروبات" },
-      { slug: "blast-freezers", en: "Blast chillers & freezers", ar: "مبردات وفريزرات تجميد سريع" },
-      { slug: "cold-rooms", en: "Cold rooms", ar: "غرف تبريد" },
+      { slug: "chest-freezers", en: "Chest and island freezers", ar: "فريزرات أفقية وجزر تجميد" },
+      { slug: "bar-refrigeration", en: "Bar and beverage coolers", ar: "ثلاجات بار ومشروبات" },
+      { slug: "blast-freezers", en: "Blast chillers and freezers", ar: "مبردات وفريزرات تجميد سريع" },
     ],
   },
   {
@@ -90,15 +90,15 @@ const categories: Array<Name & { code: string; children: Name[] }> = [
       { slug: "gelato-carts", en: "Gelato carts", ar: "عربات جيلاتو" },
       { slug: "merchandisers", en: "Glass door merchandisers", ar: "ثلاجات عرض بأبواب زجاجية" },
       { slug: "multidecks", en: "Supermarket multidecks", ar: "ثلاجات عرض سوبرماركت مفتوحة" },
-      { slug: "sushi-cases", en: "Sushi & tapas cases", ar: "واجهات سوشي وتاباس" },
+      { slug: "sushi-cases", en: "Sushi and tapas cases", ar: "واجهات سوشي وتاباس" },
     ],
   },
   {
-    slug: "holding", code: "HLD", en: "Holding & warming", ar: "الحفظ والتسخين",
+    slug: "holding", code: "HLD", en: "Holding and warming", ar: "الحفظ والتسخين",
     children: [
       { slug: "food-warmers", en: "Food warmers", ar: "وورمرات" },
       { slug: "holding-cabinets", en: "Holding cabinets", ar: "خزائن حفظ" },
-      { slug: "buffet-equipment", en: "Buffet & drop-in wells", ar: "معدات بوفيه وأحواض مدمجة" },
+      { slug: "buffet-equipment", en: "Buffet and drop-in wells", ar: "معدات بوفيه وأحواض مدمجة" },
       { slug: "banquet-trolleys", en: "Banquet trolleys", ar: "عربات ولائم" },
     ],
   },
@@ -113,6 +113,7 @@ const categories: Array<Name & { code: string; children: Name[] }> = [
   {
     slug: "preparation", code: "PRP", en: "Preparation", ar: "التحضير",
     children: [
+      { slug: "preparation-bowl-cutters", en: "Bowl cutters", ar: "كترات" },
       { slug: "mixers", en: "Mixers", ar: "عجّانات" },
       { slug: "slicers", en: "Slicers", ar: "قطّاعات" },
       { slug: "breading-tables", en: "Breading tables", ar: "طاولات تتبيل" },
@@ -138,27 +139,27 @@ const businessTypes: Array<Name & { categories: string[] }> = [
   },
   {
     slug: "central-kitchen", en: "Central kitchen", ar: "المطابخ المركزية",
-    categories: ["mixers", "mincers", "slicers", "cooking-lines", "grills", "griddles", "combi-ovens", "convection-ovens", "holding-cabinets", "blast-freezers", "refrigerators", "freezers", "refrigerated-counters", "cold-rooms", "dishwashers", "sinks", "work-tables", "shelving", "hoods"],
+    categories: ["mixers", "mincers", "slicers", "cooking-lines", "grills", "griddles", "combi-ovens", "convection-ovens", "holding-cabinets", "blast-freezers", "refrigerators", "freezers", "refrigerated-counters", "dishwashers", "sinks", "work-tables", "shelving", "hoods"],
   },
   {
-    slug: "hotel", en: "Hotels & large kitchens", ar: "الفنادق والمطابخ الكبيرة",
-    categories: ["mixers", "slicers", "cooking-lines", "grills", "combi-ovens", "convection-ovens", "food-warmers", "holding-cabinets", "buffet-equipment", "banquet-trolleys", "blast-freezers", "refrigerators", "freezers", "refrigerated-counters", "cold-rooms", "pastry-displays", "dishwashers", "sinks", "work-tables", "shelving", "hoods"],
+    slug: "hotel", en: "Hotels and large kitchens", ar: "الفنادق والمطابخ الكبيرة",
+    categories: ["mixers", "slicers", "cooking-lines", "grills", "combi-ovens", "convection-ovens", "food-warmers", "holding-cabinets", "buffet-equipment", "banquet-trolleys", "blast-freezers", "refrigerators", "freezers", "refrigerated-counters", "pastry-displays", "dishwashers", "sinks", "work-tables", "shelving", "hoods"],
   },
   {
     slug: "bakery", en: "Bakery", ar: "المخابز",
     categories: ["mixers", "rack-ovens", "convection-ovens", "refrigerators", "freezers", "refrigerated-counters", "pastry-displays", "work-tables", "shelving"],
   },
   {
-    slug: "gelato", en: "Gelato & pastry", ar: "الجيلاتو والحلويات",
+    slug: "gelato", en: "Gelato and pastry", ar: "الجيلاتو والحلويات",
     categories: ["gelato-showcases", "gelato-carts", "pastry-displays", "blast-freezers", "freezers", "mixers", "convection-ovens", "refrigerators", "sinks", "work-tables"],
   },
   {
     slug: "butchery", en: "Butchery", ar: "الملاحم",
-    categories: ["bone-saws", "mincers", "bowl-cutters", "sausage-machines", "meat-counters", "work-tables", "sinks", "freezers", "cold-rooms"],
+    categories: ["bone-saws", "mincers", "bowl-cutters", "sausage-machines", "meat-counters", "work-tables", "sinks", "freezers"],
   },
   {
     slug: "supermarket", en: "Supermarket", ar: "السوبرماركت",
-    categories: ["multidecks", "meat-counters", "merchandisers", "chest-freezers", "pastry-displays", "refrigerators", "freezers", "cold-rooms", "shelving"],
+    categories: ["multidecks", "meat-counters", "merchandisers", "chest-freezers", "pastry-displays", "refrigerators", "freezers", "shelving"],
   },
   {
     slug: "coffee-shop", en: "Coffee shop", ar: "الكوفي شوب",
@@ -169,7 +170,7 @@ const businessTypes: Array<Name & { categories: string[] }> = [
     categories: ["pizza-ovens", "pizza-counters", "prep-tables", "mixers", "refrigerated-counters", "refrigerators", "freezers", "sinks", "work-tables", "hoods"],
   },
   {
-    slug: "bar", en: "Bar & lounge", ar: "البارات واللاونج",
+    slug: "bar", en: "Bar and lounge", ar: "البارات واللاونج",
     categories: ["bar-refrigeration", "merchandisers", "sushi-cases", "dishwashers", "sinks", "work-tables"],
   },
 ];
