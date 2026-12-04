@@ -13,7 +13,7 @@ export async function Services() {
         {services.map(({ key, points }, i) => (
           <article key={key} className="grid gap-8 border-t border-ink pt-8 lg:grid-cols-12 lg:gap-16 lg:pt-10">
             <div className="lg:col-span-5">
-              <span className="mono-label text-xs text-signal">{pad(i + 1)}</span>
+              <span className="text-muted font-mono text-xs">{pad(i + 1)}</span>
               <p className="eyebrow text-muted mt-6">{t(`${key}.label`)}</p>
               <h2 className="mt-4">{t(`${key}.title`)}</h2>
             </div>
@@ -22,7 +22,7 @@ export async function Services() {
               <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                 {points.map((point) => (
                   <li key={point} className="flex items-start gap-3 font-medium">
-                    <span className="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true" />
+                    <span className="mt-2.5 size-1.5 shrink-0 bg-ink" aria-hidden="true" />
                     {t(`${key}.points.${point}` as Parameters<typeof t>[0])}
                   </li>
                 ))}

@@ -66,7 +66,7 @@ export async function ProductGrid({ products, locale }: { products: Product[]; l
                 )}
 
                 {price && (
-                  <p className="mono-label text-xs text-signal">
+                  <p className="text-sm font-medium">
                     {t("from")} {price}
                   </p>
                 )}

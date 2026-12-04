@@ -23,7 +23,7 @@ export function Section({ id, tone = "light", className, children }: SectionProp
     <section
       id={id}
       data-tone={tone}
-      className={cn("scroll-mt-16 py-20 sm:py-28 lg:py-32", tones[tone], className)}
+      className={cn("scroll-mt-16 py-section-sm lg:py-section", tones[tone], className)}
     >
       <Container>{children}</Container>
     </section>

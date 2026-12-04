@@ -32,7 +32,7 @@ export async function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             {buildNav(locale, (key) => tNav(key)).map((link) => (
               <li key={link.href}>
-                <NextLink href={link.href} className="inline-flex items-center gap-2 transition-colors hover:text-signal">
+                <NextLink href={link.href} className="inline-flex items-center gap-2 underline-offset-4 hover:underline">
                   {link.label}
                   {link.soon && <SoonTag label={tNav("soon")} />}
                 </NextLink>
@@ -49,7 +49,7 @@ export async function Footer() {
                 <dt className="text-steel">{c.label}</dt>
                 <dd>
                   {c.href ? (
-                    <a href={c.href} dir="ltr" className="hover:text-signal transition-colors">
+                    <a href={c.href} dir="ltr" className="underline-offset-4 hover:underline">
                       {c.value}
                     </a>
                   ) : (

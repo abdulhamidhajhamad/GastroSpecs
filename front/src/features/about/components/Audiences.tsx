@@ -34,7 +34,7 @@ export async function Audiences() {
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {audiencePoints.map((point) => (
                 <li key={point} className="flex items-start gap-3 font-medium">
-                  <span className="mt-2 size-1.5 shrink-0 bg-signal" aria-hidden="true" />
+                  <span className="mt-2.5 size-1.5 shrink-0 bg-ink" aria-hidden="true" />
                   {t(`${key}.points.${point}`)}
                 </li>
               ))}

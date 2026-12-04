@@ -1,13 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { cn } from "@/shared/lib/cn";
 import { ctaClass } from "@/shared/ui/ButtonLink";
 import { type LeadKind, useLeadDialog } from "./LeadDialogs";
 
 type DialogButtonProps = {
   children: ReactNode;
   className?: string;
-  variant?: "primary" | "outline" | "outlineDark";
+  /** "text": a plain text link look, for secondary actions next to the red button. */
+  variant?: "primary" | "outline" | "outlineDark" | "text";
   size?: "sm" | "md";
   /** Runs before the dialog opens, e.g. to close the mobile menu. */
   onClick?: () => void;
@@ -22,7 +24,11 @@ function DialogButton({ kind, children, className, variant = "primary", size = "
         onClick?.();
         open();
       }}
-      className={ctaClass(variant, size, className)}
+      className={
+        variant === "text"
+          ? cn("text-sm underline-offset-4 transition-colors hover:underline", className)
+          : ctaClass(variant, size, className)
+      }
     >
       {children}
     </button>

@@ -40,7 +40,7 @@ export async function Header() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <LocaleSwitcher label={t("switchLanguage")} />
-          <ContactButton variant="outline" size="sm" className="hidden lg:inline-flex">
+          <ContactButton variant="text" className="hidden whitespace-nowrap text-steel hover:text-paper lg:inline">
             {t("contact")}
           </ContactButton>
           <QuoteButton size="sm" className="hidden sm:inline-flex">

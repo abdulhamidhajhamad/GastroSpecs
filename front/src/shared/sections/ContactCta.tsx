@@ -36,7 +36,7 @@ export async function ContactCta() {
               <dt className="text-muted text-small">{t(`channels.${c.key}`)}</dt>
               <dd className="text-end">
                 {c.href ? (
-                  <a href={c.href} dir="ltr" className="font-medium transition-colors hover:text-signal">
+                  <a href={c.href} dir="ltr" className="font-medium underline-offset-4 hover:underline">
                     {c.value}
                   </a>
                 ) : (

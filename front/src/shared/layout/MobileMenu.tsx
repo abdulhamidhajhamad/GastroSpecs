@@ -79,7 +79,7 @@ export function MobileMenu({ links, quoteLabel, contactLabel, labels }: MobileMe
             ))}
           </ul>
           <div className="mt-auto grid gap-3 pt-8">
-            <ContactButton variant="outline" onClick={close} className="w-full">
+            <ContactButton variant="text" onClick={close} className="py-3 text-base">
               {contactLabel}
             </ContactButton>
             <QuoteButton onClick={close} className="w-full">

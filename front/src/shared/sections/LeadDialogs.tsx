@@ -148,7 +148,7 @@ function LeadDialog({ dialogRef, source, title, intro, submit, config, children 
       }}
       className="m-auto max-h-[85svh] w-[min(34rem,100vw-2rem)] overflow-y-auto border border-hairline bg-paper p-0 text-ink"
     >
-      <div className="p-6 sm:p-8">
+      <div className="p-card-sm sm:p-card">
         <div className="flex items-start justify-between gap-6">
           <h2 className="text-h3">{status === "sent" ? text.sentTitle : title}</h2>
           <button

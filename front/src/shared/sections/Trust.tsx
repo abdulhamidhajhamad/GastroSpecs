@@ -15,7 +15,7 @@ export async function Trust() {
 
       <ul className="mt-12 grid gap-px bg-hairline sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
         {trustPoints.map((key, i) => (
-          <li key={key} className="flex flex-col bg-paper p-6 sm:p-8">
+          <li key={key} className="flex flex-col bg-paper p-card-sm sm:p-card">
             <span className="mono-label text-xs text-muted">{pad(i + 1)}</span>
             <h3 className="mt-8 sm:mt-12">{t(`items.${key}.title`)}</h3>
             <p className="text-muted mt-3 text-small">{t(`items.${key}.text`)}</p>

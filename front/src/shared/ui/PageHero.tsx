@@ -12,7 +12,7 @@ type PageHeroProps = {
 export function PageHero({ eyebrow, title, lead, children }: PageHeroProps) {
   return (
     <section data-tone="dark" className="bg-ink text-paper">
-      <Container className="py-20 sm:py-28 lg:py-32">
+      <Container className="py-section-sm lg:py-section">
         <p className="eyebrow text-steel">{eyebrow}</p>
         <h1 className="mt-6 max-w-4xl">{title}</h1>
         {lead && <p className="mt-6 max-w-2xl text-steel">{lead}</p>}

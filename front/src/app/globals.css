@@ -7,7 +7,7 @@
 @theme {
   --color-ink: #0e0e0e; /* Spec Black: backgrounds */
   --color-paper: #ffffff; /* White: logo, text */
-  --color-signal: #d72a1e; /* Signal Red: line, buttons */
+  --color-signal: #d72a1e; /* Signal Red: logo line and the primary call to action only */
   --color-signal-dark: #b5221a; /* Signal Red hover */
   --color-steel: #c8c8c8; /* Steel Grey: secondary text on black */
   --color-graphite: #2e2e2e; /* Graphite: lines, panels */
@@ -127,17 +127,18 @@
   }
 
   ::selection {
-    background: var(--color-signal);
-    color: var(--color-paper);
+    background: var(--color-steel);
+    color: var(--color-ink);
   }
 
+  /* Follows the text color, so it shows on black and on white sections alike. */
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
   }
 }
 
-/* Technical label (IBM Plex Mono, spaced capitals) with the brand's red square marker. */
+/* Technical label (IBM Plex Mono, spaced capitals) with a square marker in the text color. */
 @utility eyebrow {
   display: inline-flex;
   align-items: center;
@@ -152,7 +153,7 @@
     content: "";
     width: 0.375rem;
     height: 0.375rem;
-    background: var(--color-signal);
+    background: currentColor;
     flex: none;
   }
 
