@@ -1,21 +1,20 @@
 import { ContactCta } from "@/shared/sections/ContactCta";
-import { Trust } from "@/shared/sections/Trust";
-import { Engineering } from "./components/Engineering";
+import { Audience } from "./components/Audience";
+import { Categories } from "./components/Categories";
 import { Hero } from "./components/Hero";
-import { Intro } from "./components/Intro";
 import { OrganizationJsonLd } from "./components/OrganizationJsonLd";
-import { Process } from "./components/Process";
 import { Traders } from "./components/Traders";
+import { Why } from "./components/Why";
 
+/** Hero, three ways in, the categories, why us and how we work, a dealers teaser, then the closing call to action. */
 export function HomePage() {
   return (
     <>
       <OrganizationJsonLd />
       <Hero />
-      <Intro />
-      <Engineering />
-      <Process />
-      <Trust />
+      <Audience />
+      <Categories />
+      <Why />
       <Traders />
       <ContactCta />
     </>

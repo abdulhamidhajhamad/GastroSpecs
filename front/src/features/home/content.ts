@@ -16,17 +16,13 @@ export const heroSlides = [
   { key: "butcheries", media: "butcheryCounter" },
 ] as const satisfies ReadonlyArray<{ key: string; media: MediaKey }>;
 
+/** "What do you need?" cards, right under the hero. `href` is a site path without the locale. */
+export const audienceCards = [
+  { key: "kitchen", href: "/services", media: "kitchenDesign3d" },
+  { key: "equipment", href: "/catalog", media: "cookingLine" },
+  { key: "dealers", href: "/#traders", media: "supermarketRefrigeration" },
+] as const satisfies ReadonlyArray<{ key: string; href: string; media: MediaKey }>;
+
 export const pillars = ["design", "sourcing", "inspection"] as const;
 
-export const engineeringItems = [
-  "layout",
-  "specification",
-  "refrigeration",
-  "sourcing",
-  "inspection",
-  "logistics",
-] as const;
-
 export const processSteps = ["brief", "design", "quote", "production", "inspection", "delivery"] as const;
-
-export const traderPoints = ["direct", "oem", "flexible"] as const;

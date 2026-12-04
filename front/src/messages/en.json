@@ -66,10 +66,34 @@
         }
       }
     },
-    "intro": {
-      "eyebrow": "Who we are",
+    "audience": {
+      "eyebrow": "Start here",
+      "title": "What do you need?",
+      "items": {
+        "kitchen": {
+          "title": "Design my full kitchen",
+          "text": "Layout, equipment list and sourcing for a new kitchen, shop or factory."
+        },
+        "equipment": {
+          "title": "Buy equipment",
+          "text": "Browse machines by business or by type, then ask for a quote."
+        },
+        "dealers": {
+          "title": "I'm a dealer / distributor",
+          "text": "Factory pricing, order sizes that fit your market and your own brand."
+        }
+      }
+    },
+    "categories": {
+      "eyebrow": "Catalog",
+      "title": "Equipment by category",
+      "viewAll": "View full catalog"
+    },
+    "why": {
+      "eyebrow": "Why GastroSpecs",
       "title": "We don't just supply equipment. We engineer the space it works in.",
-      "body": "We plan the layout, specify every machine and source it directly from factories we visit ourselves. Then we follow your order until it ships.",
+      "lead": "We plan the layout, specify every machine and source it directly from factories we visit ourselves. Then we follow your order until it ships.",
+      "caption": "3D kitchen design · Hotel kitchen",
       "pillars": {
         "design": {
           "title": "Layout & engineering",
@@ -83,44 +107,8 @@
           "title": "Proof before shipping",
           "text": "Photos and video of your actual order before it leaves the factory."
         }
-      }
-    },
-    "engineering": {
-      "eyebrow": "Engineering & design",
-      "title": "Planned like a project, not sold like a product",
-      "lead": "The right machine in the wrong place costs you every day. That's why we start with the drawing.",
-      "caption": "3D kitchen design · Hotel kitchen",
-      "items": {
-        "layout": {
-          "title": "Kitchen & shop layout",
-          "text": "Layouts that follow the flow from delivery to service."
-        },
-        "specification": {
-          "title": "Equipment specification",
-          "text": "Capacity, power, gas and dimensions matched to your menu and volume."
-        },
-        "refrigeration": {
-          "title": "Refrigeration & showcases",
-          "text": "Display cases, cold rooms and chillers sized for your product."
-        },
-        "sourcing": {
-          "title": "Factory sourcing",
-          "text": "Direct from manufacturers we visit and assess."
-        },
-        "inspection": {
-          "title": "Quality inspection",
-          "text": "Checks, testing and photo and video proof before loading."
-        },
-        "logistics": {
-          "title": "Shipping & paperwork",
-          "text": "Delivery to your port or to your door, with guidance on the import paperwork."
-        }
-      }
-    },
-    "process": {
-      "eyebrow": "How we work",
-      "title": "From first message to delivery",
-      "lead": "Six clear steps and one person who follows your project.",
+      },
+      "stepsTitle": "How we work: six steps, one person who follows your project",
       "steps": {
         "brief": {
           "title": "Brief",
@@ -152,12 +140,7 @@
       "eyebrow": "For dealers & distributors",
       "title": "Selling restaurant equipment? Source it factory-direct.",
       "text": "We supply equipment dealers and distributors with factory pricing, order sizes that fit your market and machines under your own brand.",
-      "cta": "Talk to us about supply",
-      "points": {
-        "direct": "Factory pricing",
-        "oem": "Your brand on the machine",
-        "flexible": "Order sizes that fit your market"
-      }
+      "cta": "Talk to us about supply"
     }
   },
   "trust": {
