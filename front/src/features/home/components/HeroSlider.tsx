@@ -24,6 +24,8 @@ export type HeroSlide = {
   src: string;
   alt: string;
   title: string;
+  /** Short label for the slide's tab (desktop), e.g. "Fast food". */
+  tab: string;
   items: string;
 };
 
@@ -125,23 +127,31 @@ export function HeroSlider({ id, heading, cta, slides, isRtl, labels }: HeroSlid
       <Container className="relative -mt-10 sm:-mt-16 lg:mt-0">
         {/* On desktop the text column stays on the black side, clear of the photo panel. */}
         <div className="lg:max-w-md xl:max-w-lg">
-          <h1 className="eyebrow text-steel">{heading}</h1>
+          <p className="eyebrow text-steel">{heading}</p>
 
-          {/* All titles share one grid cell, so the height never jumps between slides. */}
+          {/*
+            Slides are stacked on top of each other in one grid cell (no absolute heights to guess, so the
+            block is as tall as the longest slide and nothing shifts). The old slide fades out first, then the
+            new one fades in, so the two texts never overlap. The active slide's title is the page's only H1.
+          */}
           <div className="mt-4 grid sm:mt-5">
-            {slides.map((slide, i) => (
-              <div
-                key={slide.key}
-                aria-hidden={i !== active}
-                className={cn(
-                  "[grid-area:1/1] transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none",
-                  i === active ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
-                )}
-              >
-                <h2 className="text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-5xl xl:text-[3.5rem]">{slide.title}</h2>
-                <p className="mono-label mt-4 text-xs leading-relaxed text-steel sm:text-sm">{slide.items}</p>
-              </div>
-            ))}
+            {slides.map((slide, i) => {
+              const isActive = i === active;
+              const Title = isActive ? "h1" : "p";
+              return (
+                <div
+                  key={slide.key}
+                  aria-hidden={!isActive}
+                  className={cn(
+                    "[grid-area:1/1] transition-opacity ease-out motion-reduce:transition-none",
+                    isActive ? "opacity-100 delay-300 duration-500" : "pointer-events-none opacity-0 duration-300",
+                  )}
+                >
+                  <Title className="heading text-h1">{slide.title}</Title>
+                  <p className="mt-4 text-small text-steel">{slide.items}</p>
+                </div>
+              );
+            })}
           </div>
 
           <QuoteButton className="mt-8 w-full sm:w-auto">
@@ -154,11 +164,15 @@ export function HeroSlider({ id, heading, cta, slides, isRtl, labels }: HeroSlid
       {/* Controls */}
       <Container className="relative pt-8 pb-5 sm:pt-10 sm:pb-8">
         <div className="flex items-center gap-4 lg:gap-8">
-          <ol className="grid flex-1 gap-2 sm:gap-4" style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}>
+          {/* Phones: dots (the active one is a short bar). Desktop: one tab per slide with its short label. */}
+          <ol
+            className="flex flex-1 items-center gap-1.5 lg:grid lg:gap-4"
+            style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
+          >
             {slides.map((slide, i) => {
               const isActive = i === active;
               return (
-                <li key={slide.key}>
+                <li key={slide.key} className={cn("transition-[width] duration-300 lg:w-auto", isActive ? "w-8" : "w-3")}>
                   <button
                     type="button"
                     onClick={() => goTo(i)}
@@ -166,7 +180,7 @@ export function HeroSlider({ id, heading, cta, slides, isRtl, labels }: HeroSlid
                     aria-current={isActive}
                     className="group block w-full py-3 text-start"
                   >
-                    <span className="block h-0.5 overflow-hidden bg-paper/25">
+                    <span className="block h-1 overflow-hidden rounded-full bg-paper/25 lg:h-0.5 lg:rounded-none">
                       <span
                         key={isActive ? `run-${active}` : "idle"}
                         onAnimationEnd={isActive ? () => goTo(active + 1) : undefined}
@@ -183,11 +197,9 @@ export function HeroSlider({ id, heading, cta, slides, isRtl, labels }: HeroSlid
                         }
                       />
                     </span>
-                    <span className="mono-label mt-3 hidden gap-2 text-[0.6875rem] lg:flex">
-                      <span className="text-steel">{pad(i + 1)}</span>
-                      <span className={cn("truncate transition-colors", isActive ? "text-paper" : "text-steel")}>
-                        {slide.title}
-                      </span>
+                    <span className="mt-3 hidden items-baseline gap-1.5 text-sm whitespace-nowrap lg:flex">
+                      <span className="hidden font-mono text-xs text-steel xl:inline">{pad(i + 1)}</span>
+                      <span className={cn("transition-colors", isActive ? "text-paper" : "text-steel")}>{slide.tab}</span>
                     </span>
                   </button>
                 </li>
@@ -209,12 +221,6 @@ export function HeroSlider({ id, heading, cta, slides, isRtl, labels }: HeroSlid
             </ControlButton>
           </div>
         </div>
-
-        <p className="mono-label mt-1 text-[0.6875rem] text-steel lg:hidden" aria-live="polite">
-          <span dir="ltr">
-            {pad(active + 1)} / {pad(count)}
-          </span>
-        </p>
       </Container>
     </section>
   );

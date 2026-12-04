@@ -17,6 +17,7 @@ export async function Hero() {
     ...media[mediaKey],
     alt: tMedia(mediaKey),
     title: t(`slides.${key}.title`),
+    tab: t(`slides.${key}.tab`),
     items: t(`slides.${key}.items`),
   }));
 

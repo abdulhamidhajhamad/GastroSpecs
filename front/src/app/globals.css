@@ -78,7 +78,8 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  .heading {
     font-family: var(--font-display);
     font-stretch: 125%; /* Archivo Expanded */
     font-weight: 800;
@@ -108,7 +109,8 @@
   /* Arabic: Plex Sans Arabic needs no tracking and more line height. */
   :lang(ar) h1,
   :lang(ar) h2,
-  :lang(ar) h3 {
+  :lang(ar) h3,
+  :lang(ar) .heading {
     font-weight: 700;
     letter-spacing: 0;
     line-height: 1.35;

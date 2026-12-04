@@ -31,30 +31,37 @@
       "slides": {
         "cookingLines": {
           "title": "Cooking lines",
+          "tab": "Cooking",
           "items": "Ranges · Charcoal grills · Griddles · Hoods"
         },
         "dishwashing": {
           "title": "Dishwashing",
+          "tab": "Dishwashing",
           "items": "Hood dishwashers · Conveyor dishwashers · Pre-rinse sinks · Racks"
         },
         "fastFood": {
           "title": "Fast food lines",
+          "tab": "Fast food",
           "items": "Pressure fryers · Open fryers · Breading tables · Holding"
         },
         "gelato": {
           "title": "Gelato & pastry",
+          "tab": "Gelato",
           "items": "Gelato showcases · Pastry displays · Blast freezers"
         },
         "bakery": {
           "title": "Bakery production",
+          "tab": "Bakery",
           "items": "Spiral mixers · Convection ovens · Rack ovens · Proofers"
         },
         "supermarkets": {
           "title": "Supermarket refrigeration",
+          "tab": "Supermarket",
           "items": "Multideck chillers · Island freezers · Glass-door cabinets"
         },
         "butcheries": {
           "title": "Butcheries",
+          "tab": "Butchery",
           "items": "Meat counters · Bone saws · Mincers · Cold rooms"
         }
       }
