@@ -3,10 +3,9 @@ import { ContactCta } from "@/shared/sections/ContactCta";
 import { Link } from "@/i18n/navigation";
 import { PageHero } from "@/shared/ui/PageHero";
 import { Section } from "@/shared/ui/Section";
-import { BusinessTypeCard } from "./components/BusinessTypeCard";
 import { CatalogEmpty } from "./components/CatalogEmpty";
 import { CatalogTabs, type CatalogView } from "./components/CatalogTabs";
-import { Tile, TileGrid } from "./components/Tile";
+import { firstImage, Tile, TileGrid } from "./components/Tile";
 import { catalogApi } from "./data/source";
 import { catalogPaths } from "./paths";
 
@@ -21,7 +20,12 @@ export async function CatalogPage({ view }: { view: CatalogView }) {
 
   const content =
     view === "business"
-      ? await businessView(locale, (name) => t("business.cardTitle", { name }), (count) => t("business.more", { count }))
+      ? await businessView(
+          locale,
+          placeholder,
+          (name) => t("business.cardTitle", { name }),
+          (count) => t("business.more", { count }),
+        )
       : await equipmentView(locale, placeholder, t("detail.viewAll"));
 
   return (
@@ -41,18 +45,25 @@ export async function CatalogPage({ view }: { view: CatalogView }) {
   );
 }
 
-async function businessView(locale: string, cardTitle: (name: string) => string, moreLabel: (count: number) => string) {
+async function businessView(
+  locale: string,
+  placeholder: string,
+  cardTitle: (name: string) => string,
+  moreLabel: (count: number) => string,
+) {
   const businessTypes = await catalogApi.businessTypes(locale);
   if (!businessTypes?.length) return null;
 
   return (
     <TileGrid>
       {businessTypes.map((b) => (
-        <BusinessTypeCard
+        <Tile
           key={b.slug}
           href={catalogPaths.businessType(b.slug)}
           title={cardTitle(b.name)}
-          equipment={b.categories.map((c) => c.name)}
+          imageUrl={b.imageUrl ?? firstImage(b.categories)}
+          placeholder={placeholder}
+          chips={b.categories.map((c) => c.name)}
           moreLabel={moreLabel}
         />
       ))}

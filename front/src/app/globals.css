@@ -32,6 +32,12 @@
   --text-small: 0.9375rem; /* 15px: card and list text */
   --text-small--line-height: 1.6;
 
+  /* Spacing scale: between sections and inside cards (the -sm values are for phones). */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+  --spacing-card: 2rem;
+  --spacing-card-sm: 1.5rem;
+
   --animate-progress: progress linear forwards;
 
   @keyframes progress {
