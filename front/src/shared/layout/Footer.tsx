@@ -1,5 +1,7 @@
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { CookieSettingsButton } from "@/shared/analytics/ConsentBanner";
+import { EmailLink } from "@/shared/analytics/events";
 import { siteConfig } from "@/shared/config/site";
 import { Wordmark } from "@/shared/brand/Logo";
 import { emailHref } from "@/shared/lib/contact";
@@ -49,9 +51,9 @@ export async function Footer() {
                 <dt className="text-steel">{c.label}</dt>
                 <dd>
                   {c.href ? (
-                    <a href={c.href} dir="ltr" className="underline-offset-4 hover:underline">
+                    <EmailLink href={c.href} dir="ltr" className="underline-offset-4 hover:underline">
                       {c.value}
-                    </a>
+                    </EmailLink>
                   ) : (
                     <span className="text-steel">{t("comingSoon")}</span>
                   )}
@@ -70,7 +72,10 @@ export async function Footer() {
         <p>
           © {new Date().getFullYear()} {siteConfig.name}. {t("rights")}
         </p>
-        <p>{t("signature")}</p>
+        <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
+          <CookieSettingsButton label={t("cookieSettings")} className="text-start" />
+          <p>{t("signature")}</p>
+        </div>
       </Container>
     </footer>
   );

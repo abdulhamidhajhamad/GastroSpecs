@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { TrackViewContent } from "@/shared/analytics/events";
 import { siteConfig } from "@/shared/config/site";
 import { ContactCta } from "@/shared/sections/ContactCta";
 import { QuoteButton } from "@/shared/sections/QuoteButton";
@@ -40,6 +41,7 @@ export async function ProductPage({ slug }: { slug: string }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)) }} />
+      <TrackViewContent name={product.name} category={product.category.name} />
       <Section>
         <BackLink href={catalogPaths.category(product.category.slug)} label={product.category.name} />
 

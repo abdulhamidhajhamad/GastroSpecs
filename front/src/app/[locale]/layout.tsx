@@ -4,6 +4,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { assertLocale } from "@/i18n/locale";
 import { isRtl, routing } from "@/i18n/routing";
+import { ConsentBanner } from "@/shared/analytics/ConsentBanner";
+import { MetaPixel } from "@/shared/analytics/MetaPixel";
 import { fontVariables } from "@/shared/config/fonts";
 import { siteConfig } from "@/shared/config/site";
 import { Footer } from "@/shared/layout/Footer";
@@ -38,7 +40,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   const locale = assertLocale((await params).locale);
   setRequestLocale(locale);
 
-  const [t, tc] = await Promise.all([getTranslations("nav"), getTranslations("contact")]);
+  const [t, tc, tConsent] = await Promise.all([getTranslations("nav"), getTranslations("contact"), getTranslations("consent")]);
 
   // The quote and "Contact us" popups, mounted once; every button opens them in place.
   const dialogs: LeadDialogsConfig = {
@@ -88,6 +90,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             <main id="main">{children}</main>
             <Footer />
           </LeadDialogs>
+          {/* Cookie banner first; the Meta Pixel loads only after "Accept". */}
+          <ConsentBanner
+            labels={{ region: tConsent("region"), text: tConsent("text"), accept: tConsent("accept"), decline: tConsent("decline") }}
+          />
+          <MetaPixel />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -8,3 +8,17 @@ declare module "next-intl" {
     Messages: typeof messages;
   }
 }
+
+/** Meta Pixel (loaded only after cookie consent, see shared/analytics). Always call it as `window.fbq?.(...)`. */
+declare global {
+  type MetaPixelFn = {
+    (command: "init", pixelId: string): void;
+    (command: "track", event: string, params?: Record<string, string | number>): void;
+    (command: "consent", action: "grant" | "revoke"): void;
+    (command: "set", setting: "autoConfig", enabled: boolean, pixelId: string): void;
+  };
+
+  interface Window {
+    fbq?: MetaPixelFn;
+  }
+}

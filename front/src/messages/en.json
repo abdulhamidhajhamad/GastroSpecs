@@ -375,7 +375,8 @@
     "markets": "Markets",
     "marketsValue": "Worldwide",
     "rights": "All rights reserved.",
-    "signature": "Sourced in China · Specified for your kitchen"
+    "signature": "Sourced in China · Specified for your kitchen",
+    "cookieSettings": "Cookie settings"
   },
   "media": {
     "cookingLine": "Stainless steel cooking line with gas range, griddle and fryers under an extraction hood",
@@ -391,5 +392,11 @@
     "title": "Page not found",
     "text": "The page you are looking for doesn't exist or has moved.",
     "back": "Back to home"
+  },
+  "consent": {
+    "region": "Cookie consent",
+    "text": "We use Meta cookies to measure how well our ads work. They only load if you accept. You can change your choice any time under Cookie settings at the bottom of the page.",
+    "accept": "Accept",
+    "decline": "Decline"
   }
 }

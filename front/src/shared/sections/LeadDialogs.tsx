@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, type FormEvent, type ReactNode, type RefObject, useCallback, useContext, useRef, useState } from "react";
+import { track } from "@/shared/analytics/meta-pixel";
 import { apiUrl } from "@/shared/lib/api";
 import { cn } from "@/shared/lib/cn";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
@@ -131,6 +132,8 @@ function LeadDialog({ dialogRef, source, title, intro, submit, config, children 
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       setStatus("sent");
+      // Only after the API accepted the request. No form fields are sent to Meta.
+      track("Lead", { content_name: source === "quote" ? "quote_request" : "contact_message" });
     } catch {
       setStatus("error");
     }

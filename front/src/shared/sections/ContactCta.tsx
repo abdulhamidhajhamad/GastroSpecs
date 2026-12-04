@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { EmailLink } from "@/shared/analytics/events";
 import { QUOTE_HASH, siteConfig } from "@/shared/config/site";
 import { emailHref } from "@/shared/lib/contact";
 import { Section } from "@/shared/ui/Section";
@@ -36,9 +37,9 @@ export async function ContactCta() {
               <dt className="text-muted text-small">{t(`channels.${c.key}`)}</dt>
               <dd className="text-end">
                 {c.href ? (
-                  <a href={c.href} dir="ltr" className="font-medium underline-offset-4 hover:underline">
+                  <EmailLink href={c.href} dir="ltr" className="font-medium underline-offset-4 hover:underline">
                     {c.value}
-                  </a>
+                  </EmailLink>
                 ) : (
                   <span className="text-muted">{t("comingSoon")}</span>
                 )}
