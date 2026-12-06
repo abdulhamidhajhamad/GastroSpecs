@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
   // The floating "N" badge in development. It never appears in production builds.
   devIndicators: false,
   images: {
-    // Local images and our own R2 media are resized and converted here. Other remote images: see shared/ui/Photo.tsx.
-    formats: ["image/avif", "image/webp"],
+    // Vercel's optimizer (/_next/image) is not used: its free quota ran out and every request answered 402.
+    // shared/ui/Photo.tsx sends each image unoptimized or through its own CDN instead.
     qualities: [65, 70, 75, 85],
     remotePatterns: [{ protocol: "https", hostname: new URL(siteConfig.mediaUrl).hostname }],
   },

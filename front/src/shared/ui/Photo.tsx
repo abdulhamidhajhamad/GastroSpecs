@@ -1,7 +1,6 @@
 "use client";
 
 import Image, { type ImageLoader, type ImageProps } from "next/image";
-import { siteConfig } from "@/shared/config/site";
 
 /**
  * Unsplash's CDN resizes, crops and serves AVIF/WebP itself, so the browser loads it directly (no extra hop).
@@ -21,16 +20,15 @@ const unsplashLoader =
 
 /**
  * How each source is delivered:
- * - Local files (/public) and uploaded catalog images (R2): optimized by Next.js (resized, AVIF/WebP).
  * - Unsplash: resized (and cropped, if asked) by its own CDN.
- * - Any other remote URL: served as-is.
+ * - Everything else (local files in /public, uploaded catalog images on R2): served as-is. Both are saved
+ *   web-ready. Vercel's optimizer is not used: it is a paid quota (the free one ran out, every image 402).
  */
 function delivery(src: ImageProps["src"], cropRatio?: number): Partial<ImageProps> {
-  if (typeof src !== "string") return {};
-  if (src.startsWith(`${siteConfig.mediaUrl}/`)) return {};
-  if (src.startsWith("https://images.unsplash.com/")) return { loader: unsplashLoader(cropRatio) };
-  if (src.startsWith("http")) return { unoptimized: true };
-  return {};
+  if (typeof src === "string" && src.startsWith("https://images.unsplash.com/")) {
+    return { loader: unsplashLoader(cropRatio) };
+  }
+  return { unoptimized: true };
 }
 
 type PhotoProps = ImageProps & {
