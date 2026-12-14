@@ -1,11 +1,13 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } from "@nestjs/common";
 import { JwtAuthGuard } from "@/modules/auth/presentation/jwt-auth.guard";
 import {
-  CreateContactDto,
+  ContactDto,
+  CreateCatalogDto,
   CreateOfferDto,
   CreateSupplierDto,
   SearchQueryDto,
-  UpdateContactDto,
+  SupplierSearchDto,
+  UpdateCatalogDto,
   UpdateOfferDto,
   UpdateSupplierDto,
 } from "../application/dto/sourcing.dto";
@@ -25,9 +27,10 @@ export class SourcingController {
 
   // --- Suppliers -------------------------------------------------------------------------------------
 
+  /** `?q=refrigerator` (a name, a category or a contact) and/or `?category=refrigeration`. */
   @Get("suppliers")
-  listSuppliers(@Query() { q }: SearchQueryDto) {
-    return this.suppliers.list(q);
+  listSuppliers(@Query() { q, category }: SupplierSearchDto) {
+    return this.suppliers.list(q, category);
   }
 
   @Get("suppliers/:id")
@@ -55,13 +58,13 @@ export class SourcingController {
   // --- Contacts --------------------------------------------------------------------------------------
 
   @Post("suppliers/:id/contacts")
-  addContact(@Id() supplierId: string, @Body() body: CreateContactDto) {
+  addContact(@Id() supplierId: string, @Body() body: ContactDto) {
     return this.suppliers.addContact(supplierId, body);
   }
 
   @Patch("contacts/:id")
   @HttpCode(HttpStatus.NO_CONTENT)
-  updateContact(@Id() id: string, @Body() body: UpdateContactDto) {
+  updateContact(@Id() id: string, @Body() body: ContactDto) {
     return this.suppliers.updateContact(id, body);
   }
 
@@ -69,6 +72,25 @@ export class SourcingController {
   @HttpCode(HttpStatus.NO_CONTENT)
   deleteContact(@Id() id: string) {
     return this.suppliers.deleteContact(id);
+  }
+
+  // --- Catalogs ------------------------------------------------------------------------------------
+
+  @Post("suppliers/:id/catalogs")
+  addCatalog(@Id() supplierId: string, @Body() body: CreateCatalogDto) {
+    return this.suppliers.addCatalog(supplierId, body);
+  }
+
+  @Patch("catalogs/:id")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  updateCatalog(@Id() id: string, @Body() body: UpdateCatalogDto) {
+    return this.suppliers.updateCatalog(id, body);
+  }
+
+  @Delete("catalogs/:id")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  deleteCatalog(@Id() id: string) {
+    return this.suppliers.deleteCatalog(id);
   }
 
   // --- Offers ----------------------------------------------------------------------------------------

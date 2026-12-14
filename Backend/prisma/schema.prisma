@@ -54,6 +54,7 @@ model Category {
   /// Products whose home is another category but that are also listed here.
   alsoListed    ProductExtraCategory[]
   businessTypes BusinessTypeCategory[]
+  suppliers     SupplierCategory[]
   createdAt     DateTime               @default(now())
   updatedAt     DateTime               @updatedAt
 
@@ -193,10 +194,10 @@ model ProductImage {
 
 /// A company we buy from. Admin-only: nothing about suppliers is ever shown on the public site.
 model Supplier {
-  id             String            @id @default(uuid())
+  id             String             @id @default(uuid())
   name           String
   /// Lower-case name without punctuation or company suffixes ("co", "ltd"…), used to spot duplicates.
-  normalizedName String            @unique
+  normalizedName String             @unique
   /// Name in the supplier's own language, e.g. Chinese.
   nameLocal      String?
   country        String?
@@ -209,8 +210,11 @@ model Supplier {
   notes          String?
   contacts       SupplierContact[]
   products       SupplierProduct[]
-  createdAt      DateTime          @default(now())
-  updatedAt      DateTime          @updatedAt
+  /// What they supply, as our own categories (e.g. Refrigerators, Gelato showcases). Linking a product adds its category.
+  categories     SupplierCategory[]
+  catalogs       SupplierCatalog[]
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
 
   @@map("suppliers")
 }
@@ -220,18 +224,48 @@ model SupplierContact {
   id         String   @id @default(uuid())
   supplierId String
   supplier   Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
-  name       String
+  /// Optional: some contacts are known only by their WeChat.
+  name       String?
+  /// Their position, e.g. "Sales manager".
   role       String?
   email      String?
   phone      String?
   whatsapp   String?
+  /// Their WeChat ID.
   wechat     String?
+  /// What we saved them as in our WeChat, to find the chat quickly.
+  wechatName String?
   notes      String?
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
   @@index([supplierId])
   @@map("supplier_contacts")
+}
+
+/// "This supplier supplies this kind of equipment".
+model SupplierCategory {
+  supplierId String
+  supplier   Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([supplierId, categoryId])
+  @@index([categoryId])
+  @@map("supplier_categories")
+}
+
+/// A catalog a supplier sent us, kept as a path on our own computer (e.g. "D:\Catalogs\Firscool 2026.pdf").
+model SupplierCatalog {
+  id         String   @id @default(uuid())
+  supplierId String
+  supplier   Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  title      String
+  path       String
+  createdAt  DateTime @default(now())
+
+  @@index([supplierId])
+  @@map("supplier_catalogs")
 }
 
 /// "This supplier makes this product": their model code, their price when we have it, and where

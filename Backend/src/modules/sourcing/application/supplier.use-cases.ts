@@ -1,19 +1,22 @@
-import { ConflictException, Injectable } from "@nestjs/common";
+import { BadRequestException, ConflictException, Injectable } from "@nestjs/common";
 import { orNotFound } from "@/shared/http/or-not-found";
 import { normalizeSupplierName } from "../domain/normalize-supplier-name";
 import { SourcingRepository } from "../domain/sourcing.repository";
-import type { CreateContactDto, CreateSupplierDto, UpdateContactDto, UpdateSupplierDto } from "./dto/sourcing.dto";
+import type { ContactDto, CreateCatalogDto, CreateSupplierDto, UpdateCatalogDto, UpdateSupplierDto } from "./dto/sourcing.dto";
+
+/** A contact needs at least one of these, or there is nothing to know them by. */
+const IDENTIFYING: (keyof ContactDto)[] = ["name", "wechat", "wechatName", "phone", "whatsapp", "email"];
 
 /**
- * Suppliers and their contacts. Most of this is passing data through; the rule that matters is that the
+ * Suppliers, their contacts and catalogs. Most of this is passing data through; the rule that matters is that the
  * same company is never stored twice, whatever way its name is written.
  */
 @Injectable()
 export class SupplierUseCases {
   constructor(private readonly sourcing: SourcingRepository) {}
 
-  list(search?: string) {
-    return this.sourcing.listSuppliers(search);
+  list(search?: string, category?: string) {
+    return this.sourcing.listSuppliers(search, category);
   }
 
   async get(id: string) {
@@ -41,15 +44,28 @@ export class SupplierUseCases {
     return this.sourcing.deleteSupplier(id);
   }
 
-  addContact(supplierId: string, input: CreateContactDto) {
+  addContact(supplierId: string, input: ContactDto) {
+    if (!IDENTIFYING.some((field) => input[field])) throw new BadRequestException("Give a name, WeChat, phone or email");
     return this.sourcing.addContact(supplierId, input);
   }
 
-  updateContact(id: string, input: UpdateContactDto) {
+  updateContact(id: string, input: ContactDto) {
     return this.sourcing.updateContact(id, input);
   }
 
   deleteContact(id: string) {
     return this.sourcing.deleteContact(id);
+  }
+
+  addCatalog(supplierId: string, input: CreateCatalogDto) {
+    return this.sourcing.addCatalog(supplierId, input);
+  }
+
+  updateCatalog(id: string, input: UpdateCatalogDto) {
+    return this.sourcing.updateCatalog(id, input);
+  }
+
+  deleteCatalog(id: string) {
+    return this.sourcing.deleteCatalog(id);
   }
 }

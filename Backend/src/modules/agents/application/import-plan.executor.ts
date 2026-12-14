@@ -50,7 +50,7 @@ export class ImportPlanExecutor {
 
     const supplier = await this.supplierOf(plan);
     const existing = await this.suppliers.get(supplier.id);
-    const contactsAdded = await this.addContacts(plan, supplier.id, existing.contacts.map((c) => c.name.toLowerCase()));
+    const contactsAdded = await this.addContacts(plan, supplier.id, existing.contacts.flatMap((c) => (c.name ? [c.name.toLowerCase()] : [])));
     const knownModels = new Map(existing.offers.map((o) => [o.supplierModel.toUpperCase(), o.product]));
 
     // Photos are cut page by page, so each page is decoded once.
@@ -83,7 +83,7 @@ export class ImportPlanExecutor {
   private async addContacts(plan: CheckedPlan, supplierId: string, existingNames: string[]): Promise<number> {
     let added = 0;
     for (const contact of plan.contacts) {
-      if (existingNames.includes(contact.name.toLowerCase())) continue;
+      if (contact.name && existingNames.includes(contact.name.toLowerCase())) continue;
       await this.suppliers.addContact(supplierId, contact);
       added++;
     }

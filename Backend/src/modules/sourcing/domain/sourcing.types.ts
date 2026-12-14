@@ -19,20 +19,35 @@ export type SupplierFields = {
 };
 
 export type ContactFields = {
-  name: string;
+  /** Optional: some contacts are known only by their WeChat. */
+  name: string | null;
+  /** Their position. */
   role: string | null;
   email: string | null;
   phone: string | null;
   whatsapp: string | null;
   wechat: string | null;
+  /** What we saved them as in our WeChat. */
+  wechatName: string | null;
   notes: string | null;
 };
 
 export type Contact = ContactFields & { id: string };
 
+/** What they supply: ids of our own categories. Given → replaces the current list; left out → unchanged. */
+type CategoryIds = { categoryIds?: string[] };
+
 /** What a create needs: the name; everything else may be left out (stored as empty). */
-export type NewSupplier = Partial<SupplierFields> & { name: string };
-export type NewContact = Partial<ContactFields> & { name: string };
+export type NewSupplier = Partial<SupplierFields> & CategoryIds & { name: string };
+export type SupplierChanges = Partial<SupplierFields> & CategoryIds;
+export type NewContact = Partial<ContactFields>;
+
+/** One of our categories, with its main category for context ("Refrigeration › Refrigerators"). */
+export type CategoryRef = { id: string; nameEn: string; parentName: string | null };
+
+/** A catalog the supplier sent us, kept as a path on our own computer. */
+export type CatalogFields = { title: string; path: string };
+export type Catalog = CatalogFields & { id: string; createdAt: Date };
 
 /** A row of the suppliers list. */
 export type SupplierSummary = {
@@ -40,6 +55,7 @@ export type SupplierSummary = {
   name: string;
   country: string | null;
   city: string | null;
+  categories: CategoryRef[];
   contactCount: number;
   productCount: number;
 };
@@ -60,7 +76,9 @@ export type ProductOffer = OfferFields & { id: string; supplier: { id: string; n
 
 export type SupplierDetail = SupplierFields & {
   id: string;
+  categories: CategoryRef[];
   contacts: Contact[];
+  catalogs: Catalog[];
   offers: SupplierOffer[];
 };
 

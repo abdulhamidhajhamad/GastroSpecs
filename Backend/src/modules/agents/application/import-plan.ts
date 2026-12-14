@@ -18,7 +18,7 @@ import {
   type ValidationError,
 } from "class-validator";
 import { CreateProductDto } from "@/modules/catalog/application/admin/dto/product.dto";
-import { CreateContactDto, CreateSupplierDto } from "@/modules/sourcing/application/dto/sourcing.dto";
+import { ContactDto, CreateSupplierDto } from "@/modules/sourcing/application/dto/sourcing.dto";
 import { OptionalText, RequiredText } from "@/shared/http/text-fields";
 
 /**
@@ -65,7 +65,7 @@ class PlanProductDto {
 
 export class ImportPlanDto {
   @ValidateNested() @Type(() => PlanSupplierDto) supplier!: PlanSupplierDto;
-  @IsArray() @ArrayMaxSize(50) @ValidateNested({ each: true }) @Type(() => CreateContactDto) contacts!: CreateContactDto[];
+  @IsArray() @ArrayMaxSize(50) @ValidateNested({ each: true }) @Type(() => ContactDto) contacts!: ContactDto[];
   @IsArray() @ArrayMinSize(1) @ArrayMaxSize(400) @ValidateNested({ each: true }) @Type(() => PlanProductDto) products!: PlanProductDto[];
   @RequiredText(10_000) report!: string;
 }

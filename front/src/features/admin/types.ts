@@ -5,15 +5,30 @@ import type { Money } from "./lib/money";
  * Admin-only data: suppliers and prices never reach the public site.
  */
 
-export type SupplierSummary = { id: string; name: string; country: string | null; city: string | null; contactCount: number; productCount: number };
+/** One of our categories a supplier supplies, with its main category ("Refrigeration › Refrigerators"). */
+export type CategoryRef = { id: string; nameEn: string; parentName: string | null };
+
+export type SupplierSummary = {
+  id: string;
+  name: string;
+  country: string | null;
+  city: string | null;
+  categories: CategoryRef[];
+  contactCount: number;
+  productCount: number;
+};
 
 export type ContactFields = {
-  name: string;
+  /** Optional: some contacts are known only by their WeChat. */
+  name: string | null;
+  /** Their position. */
   role: string | null;
   email: string | null;
   phone: string | null;
   whatsapp: string | null;
   wechat: string | null;
+  /** What we saved them as in our WeChat. */
+  wechatName: string | null;
   notes: string | null;
 };
 
@@ -35,7 +50,17 @@ export type ProductRef = { id: string; code: string; nameEn: string; published: 
 
 type OfferFields = { id: string; supplierModel: string; price: Money | null; catalogPage: number | null };
 
-export type SupplierDetail = SupplierFields & { id: string; contacts: Contact[]; offers: (OfferFields & { product: ProductRef })[] };
+/** A catalog the supplier sent us, kept as a path on our own computer. */
+export type CatalogFields = { title: string; path: string };
+export type Catalog = CatalogFields & { id: string; createdAt: string };
+
+export type SupplierDetail = SupplierFields & {
+  id: string;
+  categories: CategoryRef[];
+  contacts: Contact[];
+  catalogs: Catalog[];
+  offers: (OfferFields & { product: ProductRef })[];
+};
 
 export type ProductOffer = OfferFields & { supplier: { id: string; name: string } };
 
