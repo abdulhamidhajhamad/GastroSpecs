@@ -71,7 +71,7 @@ export async function ProductPage({ slug }: { slug: string }) {
               ))}
             </ul>
 
-            <QuoteButton className="mt-8 w-full sm:w-auto">{t("quote")}</QuoteButton>
+            <QuoteButton product={`${product.name} (${product.code})`} className="mt-8 w-full sm:w-auto">{t("quote")}</QuoteButton>
             <p className="mt-4 text-sm text-muted">{t("shipping")}</p>
           </div>
         </div>

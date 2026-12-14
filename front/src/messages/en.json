@@ -185,6 +185,8 @@
       "type": "Project type",
       "typePlaceholder": "Select a type",
       "business": "Business name",
+      "machine": "Machine",
+      "message": "Message (optional)",
       "submit": "Send request",
       "close": "Close",
       "types": {

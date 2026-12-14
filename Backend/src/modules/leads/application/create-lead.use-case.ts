@@ -49,7 +49,7 @@ export class CreateLeadUseCase {
 
     const to = this.config.get<string>("LEADS_EMAIL_TO") || DEFAULT_SALES_EMAIL;
     try {
-      await this.mailer.send(leadEmail(lead, to, { page: input.page, locale: input.locale }));
+      await this.mailer.send(leadEmail(lead, to, { page: input.page, locale: input.locale, product: input.product }));
     } catch (error) {
       this.logger.error(`Lead ${lead.id} saved but its email failed: ${error instanceof Error ? error.message : error}`);
     }

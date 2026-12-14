@@ -15,6 +15,8 @@ export type LeadDialogsConfig = {
     typePlaceholder: string;
     types: { value: string; label: string }[];
     business: string;
+    machine: string;
+    message: string;
     submit: string;
   };
   contact: { title: string; intro: string; name: string; phone: string; message: string; submit: string };

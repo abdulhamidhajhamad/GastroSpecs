@@ -15,8 +15,13 @@ type DialogButtonProps = {
   onClick?: () => void;
 };
 
-function DialogButton({ kind, children, className, variant = "primary", size = "md", onClick }: DialogButtonProps & { kind: LeadKind }) {
-  const open = useLeadDialog(kind);
+type QuoteButtonProps = DialogButtonProps & {
+  /** The machine the question is about, shown in the popup and in the email. Leave out for a general request. */
+  product?: string;
+};
+
+function DialogButton({ kind, product, children, className, variant = "primary", size = "md", onClick }: QuoteButtonProps & { kind: LeadKind }) {
+  const open = useLeadDialog(kind, product);
   return (
     <button
       type="button"
@@ -36,7 +41,7 @@ function DialogButton({ kind, children, className, variant = "primary", size = "
 }
 
 /** Opens the quote popup in place (no scroll). Works anywhere under <LeadDialogs>. */
-export const QuoteButton = (props: DialogButtonProps) => <DialogButton kind="quote" {...props} />;
+export const QuoteButton = (props: QuoteButtonProps) => <DialogButton kind="quote" {...props} />;
 
 /** Opens the "Contact us" popup (name, phone, message). Works anywhere under <LeadDialogs>. */
 export const ContactButton = (props: DialogButtonProps) => <DialogButton kind="contact" {...props} />;
