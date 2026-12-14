@@ -24,8 +24,9 @@ export class CreateLeadDto {
   @OptionalText(3000) message?: string;
   @OptionalText(100) businessTypeSlug?: string;
 
-  /** The page the form was sent from and its language: only for the email, not stored. */
+  /** The page the form was sent from, its language and the machine asked about: only for the email, not stored. */
   @OptionalText(300) page?: string;
+  @OptionalText(300) product?: string;
   @IsOptional() @IsIn(["en", "ar"]) locale?: "en" | "ar";
 
   /** Honeypot: hidden from people, filled by bots. Anything here means spam. */

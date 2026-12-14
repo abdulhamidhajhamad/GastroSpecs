@@ -10,13 +10,16 @@ import type { LeadDialogsConfig } from "./quote";
 
 export type LeadKind = "quote" | "contact";
 
-const LeadDialogContext = createContext<((kind: LeadKind) => void) | null>(null);
+const LeadDialogContext = createContext<((kind: LeadKind, product?: string) => void) | null>(null);
 
-/** Opens one of the popup forms. Any button under <LeadDialogs> can call it. */
-export function useLeadDialog(kind: LeadKind): () => void {
+/**
+ * Opens one of the popup forms. Any button under <LeadDialogs> can call it. `product` (e.g. "Gas griddle
+ * (GS-COK-0012)") makes it a question about that machine: the quote form shows it and sends it along.
+ */
+export function useLeadDialog(kind: LeadKind, product?: string): () => void {
   const open = useContext(LeadDialogContext);
   if (!open) throw new Error("useLeadDialog must be used inside <LeadDialogs>");
-  return () => open(kind);
+  return () => open(kind, product);
 }
 
 const fieldLabel = "text-sm font-medium text-smoke";
@@ -31,9 +34,11 @@ const input = cn(control, "mt-2 h-12");
 export function LeadDialogs({ config, children }: { config: LeadDialogsConfig; children: ReactNode }) {
   const quoteRef = useRef<HTMLDialogElement>(null);
   const contactRef = useRef<HTMLDialogElement>(null);
+  const [product, setProduct] = useState<string>();
   const { quote, contact } = config;
 
-  const open = useCallback((kind: LeadKind) => {
+  const open = useCallback((kind: LeadKind, product?: string) => {
+    setProduct(product);
     document.body.style.overflow = "hidden";
     (kind === "quote" ? quoteRef : contactRef).current?.showModal();
   }, []);
@@ -43,6 +48,13 @@ export function LeadDialogs({ config, children }: { config: LeadDialogsConfig; c
       {children}
 
       <LeadDialog dialogRef={quoteRef} source="quote" title={quote.title} intro={quote.intro} submit={quote.submit} config={config}>
+        {product && (
+          <div className="border border-hairline bg-mist px-4 py-3">
+            <span className={fieldLabel}>{quote.machine}</span>
+            <p className="mt-1 font-medium">{product}</p>
+            <input type="hidden" name="product" value={product} />
+          </div>
+        )}
         <label className="block">
           <span className={fieldLabel}>{quote.email}</span>
           <input name="email" type="email" required autoComplete="email" dir="ltr" className={cn(input, "text-start")} />
@@ -80,6 +92,7 @@ export function LeadDialogs({ config, children }: { config: LeadDialogsConfig; c
           <span className={fieldLabel}>{quote.business}</span>
           <input name="company" type="text" required maxLength={200} autoComplete="organization" className={input} />
         </label>
+        <MessageField label={quote.message} />
       </LeadDialog>
 
       <LeadDialog dialogRef={contactRef} source="contact" title={contact.title} intro={contact.intro} submit={contact.submit} config={config}>
@@ -91,12 +104,18 @@ export function LeadDialogs({ config, children }: { config: LeadDialogsConfig; c
           <span className={fieldLabel}>{contact.phone}</span>
           <input name="phone" type="tel" required autoComplete="tel" dir="ltr" className={cn(input, "text-start")} />
         </label>
-        <label className="block">
-          <span className={fieldLabel}>{contact.message}</span>
-          <textarea name="message" required rows={5} maxLength={3000} className={cn(control, "mt-2 resize-y py-3")} />
-        </label>
+        <MessageField label={contact.message} required />
       </LeadDialog>
     </LeadDialogContext.Provider>
+  );
+}
+
+function MessageField({ label, required }: { label: string; required?: boolean }) {
+  return (
+    <label className="block">
+      <span className={fieldLabel}>{label}</span>
+      <textarea name="message" required={required} rows={4} maxLength={3000} className={cn(control, "mt-2 resize-y py-3")} />
+    </label>
   );
 }
 

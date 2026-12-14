@@ -62,6 +62,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       typePlaceholder: tc("form.typePlaceholder"),
       types: projectTypes.map((key) => ({ value: key, label: tc(`form.types.${key}`) })),
       business: tc("form.business"),
+      machine: tc("form.machine"),
+      message: tc("form.message"),
       submit: tc("form.submit"),
     },
     contact: {
